@@ -24,7 +24,7 @@ namespace WebAPI.Controllers
         {
             var command = new CreateProjectCommand(createProjectDTO);
             var id = await _mediator.Send(command);
-            return Ok(new { ProjectId = id });
+            return id.HasValue ? Ok(new { ProjectId = id }) : ValidationProblem();
         }
 
         //[HttpGet]

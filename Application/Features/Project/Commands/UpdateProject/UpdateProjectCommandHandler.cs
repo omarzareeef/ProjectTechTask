@@ -1,6 +1,8 @@
 ﻿
+using Application.Validation.Project;
 using Domain.Entities;
 using Domain.Interfaces;
+using FluentValidation.Results;
 using MediatR;
 
 namespace Application.Features.Project.Commands.UpdateProject;
@@ -14,6 +16,13 @@ public class UpdateProjectCommandHandler
     
     public async Task<bool> Handle(UpdateProjectCommand request, CancellationToken cancellationToken)
     {
+        UpdateProjectValidation validator = new UpdateProjectValidation();
+        ValidationResult validationResult = validator.Validate(request.UpdateProjectDTO);
+        if (!validationResult.IsValid)
+        {
+            return false;
+        }
+
         var project = await repository.GetByIdAsync(request.UpdateProjectDTO.Id);
         if (project == null) return false;
 
